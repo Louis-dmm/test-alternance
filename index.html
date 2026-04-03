@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vite App</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script setup>
+    import { ref } from 'vue'
+    // On crée une variable qui contient "Ancien texte"
+    const texte = ref("Ancien texte")
+    </script>
+    <template>
+      <!-- On affiche la variable ici -->
+      <h1 id="monTitre">{{ texte }}</h1>
+      <!-- Si on clique, on change la valeur de la variable. Le titre changera tout seul ! -->
+      <button @click="texte = 'Nouveau texte'">Changer le texte</button>
+    </template>
+  </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
