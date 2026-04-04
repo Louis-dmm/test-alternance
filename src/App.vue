@@ -1,6 +1,7 @@
 <script setup>
 // Logique JS des boutons (si besoin)
 import Button from './components/Button.vue'
+import { PhCheck, PhFaders, PhGear, PhTrash } from '@phosphor-icons/vue'
 </script>
 
 <template>
@@ -11,13 +12,31 @@ import Button from './components/Button.vue'
     <div class="button-container">
       <!-- Boutons -->
       <Button variant="primary">
+        <template #icon>
+          <PhCheck :size="18" weight="bold" />
+        </template>
         Valider
       </Button>
       <Button variant="outline" badge="3">
+        <template #icon>
+          <PhFaders :size="18" weight="bold" />
+        </template>
         Filtrer
       </Button>
-      <Button variant="danger">
-        Supprimer
+      <div class="btn-group">
+        <Button variant="danger">
+          Supprimer
+        </Button>
+        <Button variant="danger" iconOnly>
+          <template #icon>
+            <PhGear :size="18" weight="bold" />
+          </template>
+        </Button>
+      </div>
+      <Button variant="outline" iconOnly>
+          <template #icon>
+            <PhTrash :size="18" weight="bold" />
+          </template>
       </Button>
     </div>
   </div>
@@ -37,5 +56,21 @@ import Button from './components/Button.vue'
   align-items: center;
   justify-content: center;
   margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.btn-group {
+  display: flex;
+}
+
+.btn-group > :first-child{
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.btn-group > :last-child{
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid var(--color-danger-dark);
 }
 </style>

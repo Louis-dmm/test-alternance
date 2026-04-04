@@ -17,12 +17,21 @@ const props = defineProps({
   badge: {
     type: [String, Number], 
     default: null // Par défaut, il n'y a pas de badge
+  },
+
+  iconOnly: {
+    type: Boolean,
+    default: false
   }
 })
 </script>
 <template>
   <!-- Le HTML du bouton ira ici -->
-   <button class="btn" :class="`btn-${variant}`">
+   <button class="btn" :class="[`btn-${variant}`,{'icon-only':iconOnly}]">
+    <!-- Icône du bouton-->
+    <span v-if="$slots.icon" class="btn-icon">
+        <slot name="icon"></slot>
+    </span>
     <!-- Le texte du bouton -->
     <slot></slot>
     <!-- Le badge du bouton ira ici -->
@@ -72,5 +81,12 @@ const props = defineProps({
 }
 .btn-danger:hover {
     background-color: var(--color-danger-hover);
+}
+.btn-icon {
+    display: flex;
+    align-items: center;
+}
+.btn.icon-only {
+    padding: var(--padding-y) 12px ; /* Un padding plus petit pour les boutons qui n'ont que l'icône (Corbeille) */
 }
 </style>

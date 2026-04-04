@@ -16,6 +16,8 @@
   --color-danger: #D92D20; /* Le Rouge principal pour "Supprimer" */
   --color-danger-hover: #B42318;
 
+  --color-danger-dark: #9A1D12;/*Icon corbeille*/
+
   --color-white: #FFFFFF;
   --color-text-main: #101828; /* Le texte foncé normal */
   --color-text-secondary: #344054; /* Le texte pour le bouton "Filtrer" */
