@@ -1,47 +1,41 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+// Logique JS des boutons (si besoin)
+import Button from './components/Button.vue'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+  <div class="test-alternance">
+    <!-- Construction Interface -->
+    <h2>Test Alternance - Reprodution de boutons</h2>
+    
+    <div class="button-container">
+      <!-- Boutons -->
+      <Button variant="primary">
+        Valider
+      </Button>
+      <Button variant="outline" badge="3">
+        Filtrer
+      </Button>
+      <Button variant="danger">
+        Supprimer
+      </Button>
     </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+.test-alternance {
+  padding: 40px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.button-container {
+  /* Centrer les boutons et espacer */
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 50px;
 }
 </style>

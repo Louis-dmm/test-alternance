@@ -1,0 +1,40 @@
+@import './reset.css';
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+:root{
+  --font-family-base: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-button: 14px;
+  --font-weight-medium: 500;
+
+  --color-primary: #0F8246; /* Le Vert principal pour "Valider" */
+  --color-primary-hover: #0c6b39;
+
+  --color-danger: #D92D20; /* Le Rouge principal pour "Supprimer" */
+  --color-danger-hover: #B42318;
+
+  --color-white: #FFFFFF;
+  --color-text-main: #101828; /* Le texte foncé normal */
+  --color-text-secondary: #344054; /* Le texte pour le bouton "Filtrer" */
+
+  --color-border: #D0D5DD; /* La bordure du bouton "Filtrer" */
+  --color-border-hover: #98A2B3;
+
+  --color-bg-badge: #F2F4F7; /* Le fond du badge "3" */
+
+  --radius-button: 8px;
+  --padding-y: 10px;
+  --padding-x: 16px;
+
+  --shadow-xs: 0px 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+body {
+  font-family: var(--font-family-base);
+  color: var(--color-text-main);
+  background-color: #F9FAFB;
+}
+
