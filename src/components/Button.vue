@@ -1,47 +1,69 @@
 <script setup>
+import { PhSpinner } from '@phosphor-icons/vue'
 const props = defineProps({
-  // 1. La couleur/style du bouton
   variant: {
     type: String,
     default: 'primary' 
   },
   
-  // 2. Le nom de l'icône (c'est souvent du texte, ex: 'check', 'trash')
   icon: {
     type: String,
-    default: null // Par défaut, il n'y a pas d'icône
+    default: null
   },
   
-  // 3. Le chiffre ou texte du badge (ex: le '3' de Filtrer)
-  // Ça peut être un String ('3') ou un Number (3)
   badge: {
     type: [String, Number], 
-    default: null // Par défaut, il n'y a pas de badge
+    default: null
   },
 
   iconOnly: {
+    type: Boolean,
+    default: false
+  },
+
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+
+  size: {
+    type: String,
+    default: 'medium'
+  },
+
+  fullwidth: {
+    type: Boolean,
+    default: false
+  },
+
+  loading: {
     type: Boolean,
     default: false
   }
 })
 </script>
 <template>
-  <!-- Le HTML du bouton ira ici -->
-   <button class="btn" :class="[`btn-${variant}`,{'icon-only':iconOnly}]">
-    <!-- Icône du bouton-->
-    <span v-if="$slots.icon" class="btn-icon">
-        <slot name="icon"></slot>
+  <!-- Le HTML du bouton -->
+   <button type="button" class="btn" :class="[`btn-${variant}`,{'icon-only':iconOnly}, `btn-${size}`,{'fullwidth':fullwidth}]" :disabled="disabled||loading">
+    <!-- Icône du bouton -->
+    <span v-if="loading" class="btn-icon loading">
+        <PhSpinner class="spin-animation" :size="18" weight="bold"/>
+    </span>
+    <span v-else-if="$slots.lefticon" class="btn-icon">
+        <slot name="lefticon"></slot>
     </span>
     <!-- Le texte du bouton -->
     <slot></slot>
-    <!-- Le badge du bouton ira ici -->
+    <!-- Le badge du bouton -->
     <span v-if="badge" class="badge">
         {{ badge }}
+    </span>
+    <span v-if="$slots.righticon" class="btn-icon">
+        <slot name="righticon"></slot>
     </span>
    </button>
 </template>
 <style scoped>
-/* Le CSS du bouton*/
 .btn {
     display: inline-flex; /*"Comporte-toi comme un mot dans une phrase (inline) pour te placer à côté de tes copains, mais à l'intérieur, utilise la magie de Flexbox pour aligner parfaitement mon icône et mon texte."*/
     align-items: center;
@@ -87,6 +109,32 @@ const props = defineProps({
     align-items: center;
 }
 .btn.icon-only {
-    padding: var(--padding-y) 12px ; /* Un padding plus petit pour les boutons qui n'ont que l'icône (Corbeille) */
+    padding: var(--padding-y) 12px ;
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.btn:focus-visible{
+    outline : none;
+    box-shadow: var(--focus-ring);
+}
+.btn-small {
+    padding : 6px 10px;
+    font-size: 12px;
+}
+.btn-large{
+    padding: 12px 20px;
+    font-size: 16px;
+}
+.btn.fullwidth {
+    width: 100%;
+}
+.spin-animation {
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 </style>

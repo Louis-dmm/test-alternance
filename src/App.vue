@@ -1,43 +1,39 @@
 <script setup>
-// Logique JS des boutons (si besoin)
 import Button from './components/Button.vue'
 import { PhCheck, PhFaders, PhGear, PhTrash } from '@phosphor-icons/vue'
 </script>
-
 <template>
   <div class="test-alternance">
-    <!-- Construction Interface -->
     <h2>Test Alternance - Reprodution de boutons</h2>
     
     <div class="button-container">
-      <!-- Boutons -->
-      <Button variant="primary">
-        <template #icon>
+      <Button variant="primary" aria-label="Valider cet élément">
+        <template #lefticon>
           <PhCheck :size="18" weight="bold" />
         </template>
         Valider
       </Button>
-      <Button variant="outline" badge="3">
-        <template #icon>
+      <Button variant="outline" badge="3" aria-label="Filtrer cet élément">
+        <template #lefticon>
           <PhFaders :size="18" weight="bold" />
         </template>
         Filtrer
       </Button>
       <div class="btn-group">
-        <Button variant="danger">
+        <Button variant="danger" aria-label="Supprimer cet élément">
           Supprimer
         </Button>
-        <Button variant="danger" iconOnly>
-          <template #icon>
+        <Button variant="danger" iconOnly aria-label="Modifier cet élément">
+          <template #lefticon>
             <PhGear :size="18" weight="bold" />
           </template>
         </Button>
       </div>
-      <Button variant="outline" iconOnly>
-          <template #icon>
+      <Button variant="outline" iconOnly aria-label="Corbeille">
+          <template #lefticon>
             <PhTrash :size="18" weight="bold" />
           </template>
-      </Button>
+      </Button> 
     </div>
   </div>
 </template>
@@ -50,7 +46,6 @@ import { PhCheck, PhFaders, PhGear, PhTrash } from '@phosphor-icons/vue'
 }
 
 .button-container {
-  /* Centrer les boutons et espacer */
   display: flex;
   gap: 12px;
   align-items: center;
